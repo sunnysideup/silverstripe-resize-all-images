@@ -4,7 +4,6 @@ namespace Sunnysideup\ResizeAllImages\Api;
 
 use Exception;
 use InvalidArgumentException;
-use LogicException;
 use RuntimeException;
 use SilverStripe\Assets\File;
 use SilverStripe\Assets\Flysystem\FlysystemAssetStore;
