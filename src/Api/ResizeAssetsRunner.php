@@ -76,7 +76,7 @@ class ResizeAssetsRunner extends Resizer
     {
 
         $needsResize = true;
-        $retunValue = null;
+        $returnValue = null;
         $quality = $this->quality;
         // Get MIME type, width, and height, path and path without extension
         $path = $file->getPathname();
@@ -298,7 +298,7 @@ class ResizeAssetsRunner extends Resizer
             user_error("Error: Neither Imagick nor GD is installed.\n");
         }
 
-        return $retunValue;
+        return $returnValue;
     }
 
     protected function getImageResizerLib()
