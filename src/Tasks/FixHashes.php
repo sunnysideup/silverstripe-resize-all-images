@@ -17,15 +17,11 @@ class FixHashes extends BuildTask
 {
     /**
      * Title
-     *
-     * @var string
      */
     protected string $title = 'Fix Assets (files) Hashes.';
 
     /**
      * Description
-     *
-     * @var string
      */
     protected static string $description = '
         Goes through all files and fixes the hash.
@@ -34,8 +30,6 @@ class FixHashes extends BuildTask
 
     /**
      * Segment URL
-     *
-     * @var string
      */
     protected static string $commandName = 'fix-hashes';
 
