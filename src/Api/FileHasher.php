@@ -62,11 +62,11 @@ class FileHasher
                 }
 
                 if ($this->dryRun !== true) {
-                    DB::query('UPDATE "File" SET "Filehash" = \'' . $hash . '\' WHERE "ID" = ' . $file->ID);
+                    DB::prepared_query('UPDATE "File" SET "Filehash" = ? WHERE "ID" = ?', [$hash, $file->ID]);
                 }
 
                 if ($file->isPublished() && ! $file->isModifiedOnDraft() && $this->dryRun !== true) {
-                    DB::query('UPDATE "File_Live" SET "Filehash" = \'' . $hash . '\' WHERE "ID" = ' . $file->ID);
+                    DB::prepared_query('UPDATE "File_Live" SET "Filehash" = ? WHERE "ID" = ?', [$hash, $file->ID]);
                 }
 
                 $file = File::get()->byID($file->ID);
@@ -99,8 +99,8 @@ class FileHasher
                     user_error('ERROR: Could not set file name to: ' . $name);
                 }
 
-                DB::query('UPDATE "File" SET "FileFilename" = \'' . $name . '\' WHERE "ID" = ' . $file->ID);
-                DB::query('UPDATE "File_Live" SET "FileFilename" = \'' . $name . '\' WHERE "ID" = ' . $file->ID);
+                DB::prepared_query('UPDATE "File" SET "FileFilename" = ? WHERE "ID" = ?', [$name, $file->ID]);
+                DB::prepared_query('UPDATE "File_Live" SET "FileFilename" = ? WHERE "ID" = ?', [$name, $file->ID]);
             }
 
             $file = File::get()->byID($file->ID);
