@@ -31,6 +31,12 @@ class FileHasher
         try {
             $this->output('Fixing (' . ($this->dryRun ? 'DRY RUN' : 'FOR REAL') . '): ' . $file->getFilename());
             $hasher::flush();
+            if (! $file->getFilename() && ! $file->getHash()) {
+                $this->output('SKIPPING: empty file record (no filename and no hash): ' . $file->ID);
+
+                return;
+            }
+
             $file = $this->getFileFilename($file);
             $file = $this->publishMismatchCheck($file);
             $path = $file->getFilename();
