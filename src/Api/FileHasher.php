@@ -57,8 +57,12 @@ class FileHasher
                     $patharray[] = $truncatedHash;
                     $patharray[] = $endpath;
                     $path = implode('/', $patharray);
-                    $path = '.protected/' . $path;
                     $hash = $hasher->computeFromFile($path, AssetStore::VISIBILITY_PROTECTED);
+                }
+
+                $oldHash = (string) $file->getHash();
+                if ($oldHash !== $hash) {
+                    $this->output('Hash ' . ($this->dryRun ? 'would change' : 'changed') . ': ' . $oldHash . ' => ' . $hash);
                 }
 
                 if ($this->dryRun !== true) {
@@ -70,7 +74,7 @@ class FileHasher
                 }
 
                 $file = File::get()->byID($file->ID);
-                if (! $file->exists()) {
+                if (! $file->exists() && $this->dryRun !== true) {
                     $this->output('ERROR (' . ($this->dryRun ? 'DRY RUN' : 'FOR REAL') . '): hash not fixed yet: ' . $file->getFilename() . '. Please run task again.');
                 }
             } else {
